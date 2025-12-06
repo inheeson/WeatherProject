@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Stone - 나만의 날씨 친구</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <div id="weather-effect"></div>
+
+    <div class="container">
+        <header>
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="도시 이름을 입력하세요 (예: Seoul)">
+                <button id="searchBtn">검색</button>
+            </div>
+            <div class="location-display" id="locationDisplay">
+                지역을 검색해주세요
+            </div>
+        </header>
+
+        <main class="character-section">
+            <div class="rope-container">
+                <div class="rope"></div>
+                <div class="stone-wrapper" id="stoneWrapper">
+                    <img src="img/autumnSpringStone.png" alt="Weather Stone" id="stoneImage">
+                </div>
+            </div>
+        </main>
+
+        <footer class="info-panel">
+            <div class="info-card">
+                <h3>온도</h3>
+                <p id="temp">--°C</p>
+            </div>
+            <div class="info-card">
+                <h3>날씨</h3>
+                <p id="weatherDesc">--</p>
+            </div>
+            <div class="info-card">
+                <h3>미세먼지</h3>
+                <div id="dustBadge" class="badge">--</div>
+            </div>
+            <div class="info-card">
+                <h3>추천 준비물</h3>
+                <p id="recommendation">--</p>
+            </div>
+        </footer>
+        
+        <div id="recentSearch" class="recent-search"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

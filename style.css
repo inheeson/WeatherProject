@@ -1,0 +1,124 @@
+/* 기본 스타일 초기화 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    overflow-x: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px; /* 모바일 친화적 폭 */
+    height: 100%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+}
+
+/* 1. 상단 검색바 */
+header { padding: 20px; text-align: center; }
+.search-box { display: flex; gap: 10px; margin-bottom: 10px; }
+input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+button { padding: 10px 20px; background: #4a90e2; color: white; border: none; border-radius: 5px; cursor: pointer; }
+.location-display { font-size: 1.2rem; font-weight: bold; margin-top: 10px; }
+
+/* 2. 중앙 캐릭터 (줄에 매달린 효과) */
+.character-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 위에서부터 시작 */
+    position: relative;
+    padding-top: 20px;
+}
+
+.rope-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center; /* 흔들림의 축을 상단으로 고정 */
+}
+
+/* 줄 */
+.rope {
+    width: 4px;
+    height: 100px;
+    background-color: #5d4037;
+}
+
+/* 돌멩이 이미지 래퍼 */
+.stone-wrapper {
+    width: 200px;
+    height: 200px;
+    margin-top: -5px; /* 줄과 자연스럽게 연결 */
+}
+
+.stone-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.3));
+}
+
+/* 흔들림 애니메이션 정의 */
+@keyframes swing {
+    0% { transform: rotate(10deg); }
+    100% { transform: rotate(-10deg); }
+}
+
+/* 바람 강도에 따라 JS로 클래스 제어 */
+.swinging {
+    animation: swing 2s infinite alternate ease-in-out;
+}
+
+/* 3. 하단 정보 패널 */
+.info-panel {
+    background: #fff;
+    padding: 20px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.info-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+.info-card h3 { font-size: 0.9rem; color: #666; margin-bottom: 5px; }
+.info-card p { font-size: 1.1rem; font-weight: bold; }
+
+/* 미세먼지 뱃지 */
+.badge { display: inline-block; padding: 5px 10px; border-radius: 15px; color: white; font-size: 0.9rem; }
+.bg-green { background-color: #2ecc71; }
+.bg-yellow { background-color: #f1c40f; }
+.bg-red { background-color: #e74c3c; }
+
+/* 배경 효과 (비) */
+#weather-effect {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1; display: none;
+}
+.rainy {
+    background: url('https://i.pinimg.com/originals/32/6c/4b/326c4b26002c9842a27f6368d30e5210.gif'); /* 투명 비 GIF 예시 */
+    background-size: cover;
+    opacity: 0.5;
+}
+.snowy {
+    background: url('https://media.giphy.com/media/26BRyO7k6jW906j9C/giphy.gif'); /* 눈 GIF 예시 */
+    background-size: cover;
+    opacity: 0.5;
+}

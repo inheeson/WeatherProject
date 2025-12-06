@@ -1,0 +1,92 @@
+Weather Stone
+제주도의 돌멩이에서 영감을 받아 제작한 인터랙티브 날씨 웹 애플리케이션입니다.
+
+(여기에 실제 실행 스크린샷을 넣으면 더 좋습니다)
+
+1. 프로젝트 개요
+이 프로젝트는 OpenWeatherMap API를 활용하여 전 세계의 실시간 날씨 정보를 제공합니다. 단순히 텍스트로 날씨를 알려주는 것을 넘어, 'Weather Stone'이라는 캐릭터가 기온에 따라 옷을 갈아입고, 풍속에 따라 줄에 매달려 흔들리는 애니메이션을 통해 날씨를 직관적이고 재미있게 전달합니다.
+
+개발 기간: 2025.12.01 ~ 2025.12.06
+
+개발 인원: 1인 (개인 프로젝트)
+
+배포 URL: (Vercel 배포 주소가 있다면 여기에 입력, 없으면 생략)
+
+2. 기술 스택 (Tech Stack)
+Frontend: HTML5, CSS3, JavaScript (Vanilla ES6+)
+
+API: OpenWeatherMap (Current Weather Data, Air Pollution API)
+
+Deployment: Vercel / GitHub Pages
+
+Design: Responsive Web Design (Mobile First)
+
+3. 주요 기능 (Key Features)
+🌤️ 실시간 날씨 데이터 시각화
+사용자가 입력한 도시의 실시간 온도, 날씨 상태, 습도 등을 표시합니다.
+
+
+캐릭터 코디 시스템: 기온 구간(0도 이하, 10도, 20도, 28도 이상 등)에 따라 돌멩이 캐릭터가 패딩, 후드티, 반팔 등으로 옷을 갈아입습니다. 
+
+
+
+🌬️ 인터랙티브 애니메이션
+
+풍속 반영: 실제 풍속(Wind Speed) 데이터를 CSS 애니메이션 속도에 반영하여, 바람이 세게 불수록 돌멩이가 더 빠르게 흔들립니다. 
+
+
+날씨 효과: 비나 눈이 올 때 배경에 기상 효과 오버레이가 나타납니다.
+
+😷 확장 기능
+
+미세먼지 정보: 위도/경도 데이터를 활용해 해당 지역의 미세먼지 농도(좋음/보통/나쁨)를 뱃지 형태로 표시합니다. 
+
+
+추천 준비물: 현재 날씨 상태(비, 맑음 등)에 따라 우산, 선글라스 등의 준비물을 텍스트로 추천합니다. 
+
+
+최근 검색어: LocalStorage를 활용하여 최근에 검색한 도시 목록을 저장하고 관리합니다. 
+
+4. 폴더 구조 (Folder Structure)
+Bash
+
+WeatherProject/
+├── index.html          
+├── style.css           
+├── script.js           
+├── img/                
+│   ├── summerStone.jpg
+│   ├── winterStone.jpg
+│   └── ... (기타 캐릭터 이미지)
+└── README.md           
+5. 핵심 트러블 슈팅 (Trouble Shooting)
+이미지 경로 문제 해결
+문제: 로컬 환경에서 이미지가 로드되지 않는 현상 발생(404 Error).
+
+
+해결: 프로젝트 루트에 img 폴더를 생성하여 리소스를 구조화하고, HTML/JS 코드 내의 경로를 상대 경로(img/filename.jpg)로 통일하여 해결함. 
+
+비동기 데이터 처리
+문제: 날씨 데이터와 미세먼지 데이터의 API 엔드포인트가 달라 순차적 처리가 필요.
+
+
+해결: async/await 문법을 사용하여 가독성을 높이고, try-catch 블록으로 예외 처리를 구현하여 안정성 확보. 
+
+
+6. 설치 및 실행 방법 (How to Run)
+이 저장소를 클론(Clone) 하거나 다운로드합니다.
+
+Bash
+
+git clone https://github.com/your-id/weather-stone.git
+script.js 파일 상단에 본인의 OpenWeatherMap API Key를 입력합니다.
+
+JavaScript
+
+const API_KEY = 'YOUR_API_KEY_HERE';
+index.html 파일을 실행합니다 (Live Server 권장).
+
+7. 참고 자료 (Reference)
+OpenWeatherMap API Docs
+
+MDN Web Docs (Fetch API, Async/Await)
